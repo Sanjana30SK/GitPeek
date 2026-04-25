@@ -27,8 +27,10 @@ function App() {
           twitter={data?.twitter_username}
           blog={data?.blog}
           email={data?.email}
+          html_url={data?.html_url}
           isLoading={isLoading}
           date={data?.created_at?.split("T")[0]}
+          
         />
       </div>
 
