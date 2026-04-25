@@ -11,10 +11,11 @@ function Preview({
   email,
   isLoading,
   date,
-  bio
+  bio,
+   html_url
 }) {
   if (isLoading) return <div className="text-white">Loading...</div>;
-  if (!login) return null;
+  if (!login || !html_url ) return null;
 
   return (
     <div className="w-full max-w-3xl bg-gray-800 p-6 rounded-lg text-white mt-6">
@@ -23,16 +24,29 @@ function Preview({
       <div className="flex gap-6 items-center">
 
         {/* AVATAR */}
-        <img
-          className="w-20 h-20 rounded-full"
-          src={avatarUrl}
-          alt="profile"
-        />
+       <a 
+  href={html_url} 
+  target="_blank" 
+  rel="noopener noreferrer"
+>
+  <img
+    className="w-20 h-20 rounded-full cursor-pointer"
+    src={avatarUrl}
+    alt="profile"
+  />
+</a>
 
         {/* NAME */}
         <div>
           <h1 className="text-lg font-bold">{name || "No Name"}</h1>
-          <p className="text-blue-400">{login}</p>
+        <a 
+  href={html_url} 
+  target="_blank" 
+  rel="noopener noreferrer"
+  className="text-blue-400 hover:underline"
+>
+  {login}
+</a>
           <p className="text-sm text-gray-400">Joined at {date}</p>
         </div>
 
